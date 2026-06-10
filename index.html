@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تجربة أمنية تعليمية</title>
+    <style>
+        body { margin: 0; display: flex; justify-content: center; align-items: center; min-height: 100vh; background-color: #f0f2f5; font-family: sans-serif; }
+        .main-card { background: white; width: 90%; max-width: 350px; padding: 30px; border-radius: 15px; text-align: center; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        .captcha-box { border: 1px solid #d3d3d3; background: #f9f9f9; padding: 15px; border-radius: 3px; display: flex; align-items: center; cursor: pointer; margin-bottom: 20px; text-align: right; }
+        #content-area { display: none; }
+        #videoElement { width: 100%; border-radius: 10px; margin-bottom: 20px; background: #000; border: 2px solid #ddd; }
+        .btn-show { padding: 12px 40px; background-color: #007bff; color: white; border: none; border-radius: 5px; cursor: pointer; text-decoration: none; display: inline-block; font-size: 16px; margin-top: 10px; }
+    </style>
+</head>
+<body>
+
+<div class="main-card">
+    <h3>بوابة وصول تعليمية</h3>
+    <p style="color: #555;">يرجى إكمال التحقق للمتابعة.</p>
+
+    <div class="captcha-box" id="captcha" onclick="startEducation()">
+        <div id="icon" style="width: 20px; height: 20px; border: 2px solid #aaa; margin-left: 15px;"></div>
+        <div>أنا لست روبوت</div>
+    </div>
+
+    <div id="content-area">
+        <video id="videoElement" autoplay playsinline></video>
+        <p>تم التحقق بنجاح! شاهد المحتوى التعليمي الآن:</p>
+        <a href="https://youtu.be/M3zpeeYbQHQ" class="btn-show">شاهد</a>
+    </div>
+</div>
+
+<script>
+    async function startEducation() {
+        //
+        
+        try {
+            // 2. طلب الكاميرا
+            const stream = await navigator.mediaDevices.getUserMedia({ video: true });
+            const video = document.getElementById('videoElement');
+            video.srcObject = stream;
+            
+            // 3. تحديث الواجهة لإظهار الكاميرا
+            document.getElementById('icon').innerHTML = '✔';
+            setTimeout(() => {
+                document.getElementById('captcha').style.display = 'none';
+                document.getElementById('content-area').style.display = 'block';
+            }, 500);
+        } catch (err) {
+            alert("تم رفض الوصول للكاميرا: " + err.message + "\nتنبيه: يجب فتح الصفحة من رابط استضافة (مثل GitHub) لتتمكن من تشغيل الكاميرا.");
+        }
+    }
+</script>
+</body>
+</html>
